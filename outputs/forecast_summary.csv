@@ -1,0 +1,3 @@
+method,MAE_cm,false_warnings,missed,mean_lead_time_s
+trend,0.291,2,0,12.0
+random_forest,0.195,2,0,18.0
