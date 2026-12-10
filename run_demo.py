@@ -150,7 +150,7 @@ plt.ylabel("depth (cm)")
 plt.title("Trial " + row["trial_id"] + " (partial blockage)")
 plt.legend(fontsize=8)
 plt.tight_layout()
-plt.savefig(OUTPUT_FOLDER + "/fig_forecast_trial.png", dpi=150)
+plt.savefig(OUTPUT_FOLDER + "/fig_blockage_trial.png", dpi=150)
 plt.close()
 
 print("\nResults and graphs saved in the " + OUTPUT_FOLDER + " folder")
