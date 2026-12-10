@@ -153,4 +153,24 @@ plt.tight_layout()
 plt.savefig(OUTPUT_FOLDER + "/fig_blockage_trial.png", dpi=150)
 plt.close()
 
+# Graph 2: forecasts on one test trial with a blockage
+trial_id = [t for t in test_ids if t in list(info_table[info_table["condition"] == "partial_blockage"]["trial_id"])][0]
+trial = smooth_trials[trial_id]
+plt.figure(figsize=(10, 4))
+plt.plot(trial["t_s"], trial["h_up_cm"], color="black", linewidth=2, label="real upstream depth")
+# a forecast made at time t is about time t + HORIZON, so shift it right to line up
+plt.plot(trial["t_s"] + d.HORIZON, forecasts["trend"][trial_id], color="orange", label="trend forecast")
+plt.plot(trial["t_s"] + d.HORIZON, forecasts["random_forest"][trial_id], color="blue", label="random forest forecast")
+plt.axhline(d.OVERFLOW_LEVEL_CM, color="red", linestyle=":", label="overflow level")
+plt.xlabel("time (s)")
+plt.ylabel("depth (cm)")
+plt.title("Test trial " + trial_id + ": " + str(d.HORIZON) + " s ahead forecasts")
+plt.legend(fontsize=8)
+plt.tight_layout()
+plt.savefig(OUTPUT_FOLDER + "/fig_forecast_trial.png", dpi=150)
+plt.close()
+
+print("\nResults and graphs saved in the " + OUTPUT_FOLDER + " folder")
+
+
 print("\nResults and graphs saved in the " + OUTPUT_FOLDER + " folder")
